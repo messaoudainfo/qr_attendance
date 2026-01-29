@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>قائمة المستخدمين</title>
+</head>
+
+<body>
+    <h1>📋 قائمة المستخدمين</h1>
+    <ul>
+        {% for user in users %}
+        <li>
+            <strong>{{ user.full_name }}</strong> - {{ user.email }}<br>
+            <img src="{{ url_for('static', filename='qrcodes/' + user.qr_code.split('/')[-1]) }}" width="120">
+        </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('scan') }}">📷 صفحة قراءة QR</a>
+</body>
+
+</html>
